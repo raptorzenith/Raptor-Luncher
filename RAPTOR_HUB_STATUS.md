@@ -9,3 +9,7 @@ Les copies locales du Hub et du catalogue décrivent une fiche informative. Les 
 - Non applicable — serveur, base de données, télémétrie, gestionnaire de mises à jour interne.
 - À vérifier — environnement Windows vierge, jeux réels de chaque plateforme, signature numérique, migration depuis une release historique, parcours graphique et cycle complet par le Hub.
 - Suite — actualiser la fiche intégrée dont la version locale est nulle, approuver la source EXE, fournir une page produit autorisée et une entrée de catalogue signée. Réévaluer le schéma à sa publication.
+
+## Vérification du 28 décembre 2026
+
+Manifeste conforme au [schéma 1.0](https://github.com/raptorzenith/Raptor-Catalog/blob/fa47584d04c9ca09965f6d0bf7e791e64b98ffaf/schemas/raptor.schema.json). Les tests du Hub couvrent la lecture du répertoire local et sa séparation des paquets signés. La conformité du manifeste ne valide pas les opérations d’installation et de mise à jour depuis le Hub.
