@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "id": "raptor-luncher",
+  "name": "Raptor Luncher",
+  "version": "0.1.0-alpha.1",
+  "author": "RaptorZenith",
+  "publisher": "RAPTOR",
+  "type": "desktop",
+  "category": "gaming",
+  "status": "development",
+  "channel": "alpha",
+  "description": {
+    "fr": "Bibliothèque Windows de jeux et de lanceurs.",
+    "en": "Windows library for games and launchers."
+  },
+  "repository": "raptorzenith/Raptor-Luncher",
+  "license": "LicenseRef-RAPTOR",
+  "platforms": [
+    "windows-x64"
+  ],
+  "languages": [
+    "fr"
+  ],
+  "sourceEntry": "Demarrer.cmd",
+  "assets": {
+    "cover": "assets/raptor/cover.png",
+    "icon": "assets/raptor/icon.png",
+    "screenshots": [
+      "assets/raptor/screenshots/library.png"
+    ],
+    "banner": "assets/raptor/banner.png"
+  },
+  "distribution": {
+    "provider": "github-releases",
+    "releaseTag": "v0.1.0-alpha.1",
+    "packages": [
+      {
+        "platform": "windows-x64",
+        "format": "zip",
+        "kind": "portable",
+        "filename": "RaptorLuncher-Portable-x64-v0.1.0-alpha.1.zip",
+        "executable": "RaptorLuncher.exe"
+      },
+      {
+        "platform": "windows-x64",
+        "format": "exe",
+        "kind": "portable",
+        "filename": "RaptorLuncher-Portable-x64-v0.1.0-alpha.1.exe",
+        "executable": "RaptorLuncher-Portable-x64-v0.1.0-alpha.1.exe"
+      },
+      {
+        "platform": "windows-x64",
+        "format": "exe",
+        "kind": "installer",
+        "filename": "RaptorLuncher-Setup-x64-v0.1.0-alpha.1.exe",
+        "executable": "RaptorLuncher-Setup-x64-v0.1.0-alpha.1.exe"
+      }
+    ]
+  },
+  "capabilities": {
+    "portable": true,
+    "launchable": true,
+    "installable": true,
+    "offline": true,
+    "updatable": true,
+    "uninstallable": true,
+    "requiresAdmin": false,
+    "repairable": true
+  },
+  "dependencies": [
+    "Windows PowerShell 5.1",
+    "Microsoft .NET Framework 4.8 (WPF)"
+  ],
+  "links": {
+    "documentation": "docs/RAPTOR_HUB.md",
+    "changelog": "CHANGELOG.md",
+    "issues": "https://github.com/raptorzenith/Raptor-Luncher/issues"
+  },
+  "website": "https://www.raptordev.eu"
+}

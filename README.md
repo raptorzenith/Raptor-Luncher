@@ -1,9 +1,15 @@
 # Raptor Luncher
 
-Bibliothèque de jeux pour Windows. Extrais le dossier complet puis ouvre **Demarrer.cmd** avec Windows PowerShell 5.1 disponible.
+[Français](README.fr.md) · [Windows x64 releases](https://github.com/raptorzenith/Raptor-Luncher/releases)
 
-Au démarrage, le programme recherche les installations Steam, Xbox, Epic Games, Ubisoft Connect, EA app, Battle.net et GOG. La détection dépend des manifestes et des informations enregistrées par chaque lanceur. Utilise **Détecter** pour actualiser la liste ou **Ajouter un jeu** pour sélectionner un exécutable.
+Run the portable EXE, extract the ZIP and open RaptorLuncher.exe, or run the per-user installer. From source, open Demarrer.cmd. Requires Windows PowerShell 5.1 and .NET Framework 4.8 with WPF. The interface is in French.
 
-Clique sur une jaquette pour choisir un JPG ou PNG. En l’absence d’image locale, le programme peut envoyer le nom du jeu ou son identifiant à Steam pour télécharger une image. La bibliothèque, les jeux masqués et les jaquettes restent sur le PC et sont exclus de Git.
+![Demo library](assets/raptor/screenshots/library.png)
 
-**Retirer** masque un jeu sans le désinstaller. Pour le réafficher, ajoute son exécutable.
+The launcher looks for local Steam, Xbox, Epic Games, Ubisoft Connect, EA app, Battle.net and GOG installations. Use **Détecter** to refresh, **Ajouter un jeu** to add an executable and **Retirer** to hide a game without uninstalling it. Add it again to restore it.
+
+Click a cover to pick a JPG or PNG. Missing covers may trigger Steam requests containing game names or IDs. Data lives in %LOCALAPPDATA%\Raptor\raptor-luncher. Run the new portable build in the old folder once to import legacy data without overwriting existing files.
+
+## Raptor Hub
+
+Partial compatibility with provisional discovery profile 1.0. Standalone use is supported. Hub-managed downloads await catalog approval. [Technical guide in French](docs/RAPTOR_HUB.md) · [Status](RAPTOR_HUB_STATUS.md).

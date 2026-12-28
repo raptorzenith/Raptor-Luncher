@@ -1,0 +1,48 @@
+name: Raptor discovery
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate, compile and test
+        shell: powershell
+        run: |
+          ./build/Build.ps1
+          ./build/Test.ps1
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type == 'tag'
+        with:
+          name: release
+          path: dist/*
+          if-no-files-found: error
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+      - name: Publish validated release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          test "$(jq -r .distribution.releaseTag raptor.json)" = "$GITHUB_REF_NAME"
+          options=()
+          if [[ "$(jq -r .channel raptor.json)" != stable ]]; then options+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" ./* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Raptor Luncher $GITHUB_REF_NAME" --notes-file CHANGELOG.md "${options[@]}"

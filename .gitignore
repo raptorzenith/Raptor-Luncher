@@ -2,3 +2,12 @@ library.txt
 covers.json
 covers/
 hidden.txt
+
+dist/
+.env*
+*.log
+*.pfx
+*.key
+*.pem
+*.user
+.tmp/

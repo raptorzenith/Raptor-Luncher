@@ -1,9 +1,21 @@
-﻿param([switch]$Test,[switch]$Check)
+﻿param([switch]$Test,[switch]$Check,[switch]$Health,[string]$Capture)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase
-$root=$PSScriptRoot
-if($Test -or $Check){$root=Join-Path $env:TEMP ([guid]::NewGuid().ToString())}
-$cache=[IO.Directory]::CreateDirectory((Join-Path $root covers)).FullName
+$manifest=ConvertFrom-Json ([IO.File]::ReadAllText("$PSScriptRoot\raptor.json"))
+if($manifest.id -ne 'raptor-luncher' -or $manifest.schemaVersion -ne '1.0'){throw 'Manifeste incompatible'}
+. "$PSScriptRoot\Profile.ps1"
+$base=Join-Path $env:LOCALAPPDATA 'Raptor\raptor-luncher'
+$root=Join-Path $base data
+$cache=Join-Path $base 'cache\covers'
+if($Test -or $Check){
+ $root=Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+ $cache=[IO.Directory]::CreateDirectory((Join-Path $root covers)).FullName
+}elseif($Health -or $Capture){
+ $root=Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+}else{
+ $legacy=if($env:RAPTOR_LEGACY){$env:RAPTOR_LEGACY}else{$PSScriptRoot}
+ Initialize-Library $base $legacy
+}
 $file=Join-Path $root library.txt
 $art=Join-Path $root covers.json
 $games=@()
@@ -194,7 +206,30 @@ function Scan-Library {
  Show-Games
 }
 $win.FindName('Scan').Add_Click({Scan-Library})
-if($Check){
+$win.Title="Raptor Luncher · $($manifest.version)"
+if($Health -or $Capture){
+ Show-Games
+ if($cards.Children.Count -ne 3){throw 'Preview'}
+ $win.Width=1060;$win.Height=740
+ $win.ShowInTaskbar=$false
+ $win.Left=-10000;$win.WindowStartupLocation='Manual'
+ $win.Content.Background=$win.Background
+ $win.Show()
+ $win.UpdateLayout()
+ if($Capture){
+  $view=$win.Content
+  $scale=1920.0/$view.ActualWidth
+  $bmp=[Windows.Media.Imaging.RenderTargetBitmap]::new(1920,[int]($view.ActualHeight*$scale),96*$scale,96*$scale,[Windows.Media.PixelFormats]::Pbgra32)
+  $bmp.Render($view)
+  $encoder=[Windows.Media.Imaging.PngBitmapEncoder]::new()
+  $encoder.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($bmp))
+  $stream=[IO.File]::Create($Capture)
+  try{$encoder.Save($stream)}finally{$stream.Dispose()}
+ }
+ $win.Close()
+ if(!(Test-Path -LiteralPath "$PSScriptRoot\Cover.ps1")){throw 'Cover.ps1'}
+ 'OK'
+}elseif($Check){
  Scan-Library
  foreach($card in $cards.Children){Write-Output "$($card.FindName('Label').Text) | $($card.FindName('Status').Text)"}
  $total=$installed.Count
@@ -240,5 +275,4 @@ if($Check){
  $timer.Stop()
  if($worker){$worker.Dispose()}
 }
-
 
