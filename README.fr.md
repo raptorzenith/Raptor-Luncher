@@ -12,4 +12,7 @@ Clique sur une jaquette pour choisir un JPG ou PNG. En l’absence d’image loc
 
 ## Raptor Hub
 
-Compatibilité partielle. Fiche de découverte provisoire 1.0, utilisation indépendante. [Installation, diagnostic et restauration](docs/RAPTOR_HUB.md) · [Suivi](RAPTOR_HUB_STATUS.md).
+Dans [Raptor Hub 0.4.0-alpha.1](https://github.com/raptorzenith/Raptor-Hub/releases/tag/v0.4.0-alpha.1), choisir le canal **Alpha** dans Paramètres, puis **Catalogue → Installer**. Activer les mises à jour automatiques dans Paramètres si souhaité. Fermer le logiciel avant de le mettre à jour. **Bibliothèque → Désinstaller** conserve les données personnelles.
+
+
+[Installation, diagnostic et restauration](docs/RAPTOR_HUB.md) · [Suivi](RAPTOR_HUB_STATUS.md).

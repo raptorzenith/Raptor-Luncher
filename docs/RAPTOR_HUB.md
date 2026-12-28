@@ -4,7 +4,7 @@
 
 Identifiant permanent **raptor-luncher**, application desktop, catégorie gaming, Windows x64, interface française. Le profil de découverte expose id, name, type, category, description.fr, description.en et version. La version SemVer vient de raptor.json. Le canal stable est la valeur par défaut des versions sans suffixe. Alpha, beta et nightly nécessitent un choix explicite. Comparer les versions selon SemVer, jamais par tri alphabétique.
 
-Les capacités du manifeste décrivent le logiciel. La copie locale du Hub ne propose qu’une fiche d’information. Son catalogue signé attend une entrée portable, win-x64, un EXE unique, un nombre d’octets, une empreinte SHA-256 majuscule, une page RaptorDev et une URL autorisée. Les téléchargements GitHub de ce dépôt ne sont pas encore admis. Le responsable du catalogue devra valider la source et la page, vérifier le binaire, approuver son URL, puis signer la révision. Ne pas traiter une fiche ou une empreinte seule comme une autorisation d’exécution.
+
 
 ## Installation et lancement
 
@@ -43,3 +43,9 @@ En portable, garder une copie du binaire précédent, vérifier le nouveau hors 
 ## Publication
 
 Depuis la racine sous Windows x64 avec Node 22 et le compilateur .NET Framework, utiliser node scripts/version.mjs VERSION, ajouter la section correspondante en tête de CHANGELOG.md, actualiser le statut et les ressources puis lancer node scripts/check-discovery.mjs, build\Build.ps1 et build\Test.ps1. Le tag vVERSION doit correspondre au manifeste. Le workflow publie les résultats vérifiés. Le catalogue peut lire raptor.json et SHA256SUMS.txt dans les pièces jointes de la release exacte, sans accès en écriture. Les préversions ne sont pas sélectionnées par le lien latest.
+
+## Gestion depuis le Hub
+
+Dans [Raptor Hub 0.4.0-alpha.1](https://github.com/raptorzenith/Raptor-Hub/releases/tag/v0.4.0-alpha.1), choisir le canal **Alpha** dans Paramètres, puis **Catalogue → Installer**. Activer les mises à jour automatiques dans Paramètres si souhaité. Fermer le logiciel avant de le mettre à jour. **Bibliothèque → Désinstaller** conserve les données personnelles.
+
+Le catalogue signé de révision 2 autorise l’exécutable portable. Le Hub ne prend pas le contrôle des copies installées séparément.

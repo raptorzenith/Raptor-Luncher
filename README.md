@@ -12,4 +12,7 @@ Click a cover to pick a JPG or PNG. Missing covers may trigger Steam requests co
 
 ## Raptor Hub
 
-Partial compatibility with provisional discovery profile 1.0. Standalone use is supported. Hub-managed downloads await catalog approval. [Technical guide in French](docs/RAPTOR_HUB.md) · [Status](RAPTOR_HUB_STATUS.md).
+Select **Alpha** under Settings in [Raptor Hub 0.4.0-alpha.1](https://github.com/raptorzenith/Raptor-Hub/releases/tag/v0.4.0-alpha.1), then **Catalog → Install**. Enable automatic updates in Settings if desired. Close the app before updating. **Library → Uninstall** keeps user data.
+
+
+[Technical guide in French](docs/RAPTOR_HUB.md) · [Status](RAPTOR_HUB_STATUS.md).
